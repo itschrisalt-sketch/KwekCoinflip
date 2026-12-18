@@ -1,24 +1,36 @@
-# KwekCoinflip
+# KwekBounty
 
-* Paper **1.21.x → 26.x** (compiled against 1.21.11 API, Java 21)
-* Economy through **Vault** → works with **CMI**, **EssentialsX** or any Vault economy
-* Money is escrowed on create, result is paid the instant someone joins (crash/disconnect safe)
-* Open games are saved to `games.yml` and refunded automatically after a crash/restart
+Player bounties with a themed GUI board for **Paper 1.21.11+ / 26.x** (KwekNation pink & gold style).
 
 ## Commands
-| Command | What it does |
-|---|---|
-| `/cf` | Open the coinflip browser |
-| `/cf create <amount> [heads\|tails]` | Start a coinflip (`5k`, `2.5m`, `1b` work; side random if omitted) |
-| `/cf 5k heads` | Shortcut for create |
-| `/cf cancel` | Cancel your games and get refunded |
-| `/cf stats [player]` / `/cf top` | Stats and profit leaderboard |
-| `/cf toggle` | Mute/unmute coinflip broadcasts |
-| `/cf reload` | Reload config (`kwekcf.admin`) |
+| Command | Description | Permission |
+|---|---|---|
+| `/bounty <player> <amount> [anon]` | Put money on a head (`5000`, `250k`, `1.5m`). `anon` hides your name (fee in config) | `kwekbounty.use` / `kwekbounty.anonymous` |
+| `/bounty list` (or `/bounties`) | Open the bounty board GUI | `kwekbounty.use` |
+| `/bounty check <player>` | See a player's bounty | `kwekbounty.use` |
+| `/bounty top` | Best bounty hunters | `kwekbounty.use` |
+| `/bounty stats [player]` | Claims, earnings and more | `kwekbounty.use` |
+| `/bounty server <player> <amount>` | Free server bounty (great for events) | `kwekbounty.admin` |
+| `/bounty remove <player>` | Remove a bounty and refund everyone | `kwekbounty.admin` |
+| `/bounty reload` | Reload config.yml | `kwekbounty.admin` |
 
-Permissions: `kwekcf.use` (default true), `kwekcf.admin` (op), `kwekcf.bypass.limit` (op).
+Extra permissions: `kwekbounty.bypass` (skip cooldown), `kwekbounty.immune` (cannot be targeted).
 
-If the Actions build shows a red X, open the failed step, copy the error text and send it over - it's a quick fix.
+## Board GUI
+- Left-click a head: add to that bounty. Right/shift-click: see who contributed.
+- Sort button: highest / newest / online first. Your stats, bounty pool and top hunters in the bottom bar.
 
-## Customising
-Everything (colours, messages, tax, limits, coin items, animation speed) is in `config.yml`; messages use MiniMessage.
+## Theme
+Every colour lives in `theme:` in `config.yml` (`primary`, `secondary`, `cmd`, `text`, `muted`, `money`, `success`, `error`).
+Use `<primary>`, `<cmd>` ... and `<sc:"small caps text">` in any message.
+
+## Upgrading
+An old config.yml is backed up as `config-old-v1.yml` and replaced by the new themed one (your amounts/limits are copied over).
+`bounties.yml` is fully compatible.
+
+## Requirements
+- Paper 1.21.11+ (works on 26.x), Java 21+
+- [Vault](https://www.spigotmc.org/resources/vault.34315/) + any economy plugin (EssentialsX, CMI, ...)
+
+## Building
+`mvn package` -> `target/KwekBounty.jar` (GitHub Actions does this automatically).

@@ -1,26 +1,31 @@
-name: KwekCoinflip
+name: KwekBounty
 version: '${project.version}'
-main: xyz.kweknation.coinflip.KwekCoinflip
+main: xyz.kweknation.bounty.KwekBountyPlugin
 api-version: '1.21'
-description: Themed coinflip betting for KwekNation (Vault / CMI / Essentials compatible)
+description: Player bounties with a GUI board - KwekNation style
 authors: [KwekNation]
+website: https://play.kweknation.xyz
 depend: [Vault]
-softdepend: [CMI, Essentials, EssentialsX, PlaceholderAPI]
 
 commands:
-  coinflip:
-    description: Open the coinflip menu or create a coinflip
-    aliases: [cf, kwekcf]
-    usage: /<command> [create <amount> [heads|tails]]
-    permission: kwekcf.use
+  bounty:
+    description: Place bounties on players or view the bounty board
+    usage: /bounty <player> <amount> | /bounty list
+    aliases: [bounties]
 
 permissions:
-  kwekcf.use:
-    description: Use coinflip
+  kwekbounty.use:
+    description: Place, list and check bounties
     default: true
-  kwekcf.bypass.limit:
-    description: Ignore the active-game limit
+  kwekbounty.anonymous:
+    description: Place anonymous bounties
+    default: true
+  kwekbounty.bypass:
+    description: Skip the place cooldown
     default: op
-  kwekcf.admin:
-    description: Reload config and admin tools
+  kwekbounty.immune:
+    description: Cannot have bounties placed on you
+    default: false
+  kwekbounty.admin:
+    description: Remove bounties, add server bounties and reload the config
     default: op

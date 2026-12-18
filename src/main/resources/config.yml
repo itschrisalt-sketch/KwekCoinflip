@@ -1,70 +1,191 @@
-# ───────────────────────────────────────────────
-#  KwekCoinflip  •  play.kweknation.xyz
-#  Colors use MiniMessage:  https://docs.advntr.dev/minimessage/format.html
-# ───────────────────────────────────────────────
-prefix: "<gradient:#FFAA00:#FF6A00><bold>ᴋᴡᴇᴋɴᴀᴛɪᴏɴ</bold></gradient> <dark_gray>»</dark_gray>"
+# ╔══════════════════════════════════════════════════════════════╗
+# ║  KwekBounty - configuration                                  ║
+# ║  Messages use MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# ╚══════════════════════════════════════════════════════════════╝
+#
+# THEME TAGS you can use in any message below:
+#   <primary> <secondary> <cmd> <text> <muted> <money> <success> <error>
+#   <sc:"some text">  ->  ꜱᴍᴀʟʟ ᴄᴀᴘꜱ
+# Change a colour once in "theme:" and every message follows.
+
+config-version: 2
+
+theme:
+  primary: "#FF69B4"     # pink   - headers, names, prefix
+  secondary: "#FFC83D"   # gold   - highlights
+  cmd: "#FFFF55"         # yellow - commands
+  text: "#EDEDED"        # body text
+  muted: "#A0A0A0"       # dim text, separators
+  money: "#FFD84D"       # amounts
+  success: "#7CE38B"
+  error: "#FF5C5C"
+
 currency-symbol: "₱"
-small-caps-gui: true
 
-bets:
-  min: 100
-  max: 1000000000
-  tax-percent: 5.0      # taken from the total pot; the winner receives the rest
+# Smallest / biggest amount a player can add in one go (max-amount 0 = no limit)
+min-amount: 1000
+max-amount: 0
 
-limits:
-  max-active-games: 3   # per player (kwekcf.bypass.limit ignores this)
-  game-expire-minutes: 30
-  prompt-seconds: 30    # time to type a wager in chat after picking a side
+# Can players put a bounty on themselves?
+allow-self: false
 
-announce:
-  new-game-min: 10000   # broadcast new games at/above this wager (-1 = never)
-  big-win-min-pot: 100000   # broadcast wins at/above this total pot (-1 = never)
+# Seconds a player must wait between placing bounties (permission kwekbounty.bypass skips it)
+place-cooldown-seconds: 10
 
-animation:
-  steps: 18             # how many times the coin flips on screen
-  close-after-ticks: 60 # how long the result stays open (20 ticks = 1 second)
+# Anonymous bounties: /bounty <player> <amount> anon   (permission kwekbounty.anonymous)
+allow-anonymous: true
+anonymous-fee-percent: 10   # extra cost on top of the amount
 
-coin:
-  heads-material: GOLD_INGOT
-  tails-material: COPPER_INGOT
+# Percent of the bounty the server keeps when a bounty is claimed (0 = killer gets everything)
+claim-tax-percent: 0
+
+# Stop alt-account farming: killer and victim on the same IP cannot claim
+block-same-ip-claim: false
+
+# Broadcast to the whole server?
+broadcast-on-place: true
+broadcast-on-claim: true
+
+# Give the killer the victim's player head as a trophy
+reward-head: true
+
+# Remind players about their bounty when they join
+notify-on-join: true
+
+# Extra console commands run when a bounty is claimed. {killer} {victim} {amount}
+# Example: - "cratekey give {killer} bounty_key 1"
+claim-commands: []
+
+# Board GUI materials (bottom bar)
+gui:
+  border: PINK_STAINED_GLASS_PANE
+  accent: YELLOW_STAINED_GLASS_PANE
 
 messages:
-  no-permission: "<red>You don't have permission to do that."
-  players-only: "<red>Only players can use this."
-  no-economy: "<red>No economy found. Staff: make sure Vault and CMI/Essentials economy are enabled."
-  invalid-amount: "<#B8B8B8>That isn't a valid amount. Try <#FFAA00>1000<#B8B8B8>, <#FFAA00>5k<#B8B8B8> or <#FFAA00>2.5m<#B8B8B8>."
-  invalid-side: "<#B8B8B8>Pick a side: <#FFD43B>heads<#B8B8B8> or <#FF8A1F>tails<#B8B8B8>."
-  min-bet: "<#B8B8B8>The minimum wager is <amount><#B8B8B8>."
-  max-bet: "<#B8B8B8>The maximum wager is <amount><#B8B8B8>."
-  not-enough: "<#B8B8B8>You need <amount> <#B8B8B8>to do that."
-  max-games: "<#B8B8B8>You can only have <#FFAA00><max> <#B8B8B8>active coinflips at a time."
-  created: "<#B8B8B8>Coinflip created: <side> <#B8B8B8>for <amount><#B8B8B8>. Waiting for an opponent..."
-  announce-new: "<#FFAA00><player> <#B8B8B8>started a <amount> <#B8B8B8>coinflip! <click:run_command:/cf><hover:show_text:'<#7CFC4B>Click to browse coinflips'><#FF8A1F>[ᴄʟɪᴄᴋ ᴛᴏ ᴊᴏɪɴ]</hover></click>"
-  cancelled: "<#B8B8B8>Coinflip cancelled. Refunded <amount><#B8B8B8>."
-  cancelled-none: "<#B8B8B8>You have no active coinflips."
-  expired: "<#B8B8B8>Your coinflip expired. Refunded <amount><#B8B8B8>."
-  game-gone: "<#B8B8B8>That coinflip is no longer available."
-  own-game: "<#B8B8B8>You can't join your own coinflip."
-  economy-failed: "<red>The transaction failed. Your money was returned."
-  prompt: "<#B8B8B8>You picked <side><#B8B8B8>. Type your wager in chat (e.g. <#FFAA00>5k<#B8B8B8>) or type <#FF5555>cancel<#B8B8B8>."
-  prompt-cancelled: "<#B8B8B8>Coinflip creation cancelled."
-  result-win: "<#7CFC4B>You won <amount> <#B8B8B8>against <#FFAA00><player><#B8B8B8>! The coin landed on <side><#B8B8B8>. <dark_gray>(<tax>% tax)"
-  result-lose: "<#FF5555>You lost <amount> <#B8B8B8>to <#FFAA00><player><#B8B8B8>. The coin landed on <side><#B8B8B8>."
-  broadcast-win: "<#FFAA00><winner> <#B8B8B8>won <amount> <#B8B8B8>in a coinflip against <#FFAA00><loser><#B8B8B8>! <dark_gray>(<side>)"
-  toggle-on: "<#B8B8B8>Coinflip broadcasts: <#7CFC4B>ON"
-  toggle-off: "<#B8B8B8>Coinflip broadcasts: <#FF5555>OFF"
-  reloaded: "<#7CFC4B>KwekCoinflip config reloaded."
-  stats-none: "<#B8B8B8><player> hasn't played any coinflips yet."
-  stats-header: "<#FFAA00><bold>ᴄᴏɪɴꜰʟɪᴘ ꜱᴛᴀᴛꜱ</bold> <#B8B8B8>— <#FFAA00><player>"
-  stats-line: "<#B8B8B8>Wins: <#7CFC4B><wins> <dark_gray>| <#B8B8B8>Losses: <#FF5555><losses> <dark_gray>| <#B8B8B8>Win rate: <#FFAA00><rate>% <dark_gray>| <#B8B8B8>Profit: <profit>"
-  top-header: "<#FFAA00><bold>ᴛᴏᴘ ᴄᴏɪɴꜰʟɪᴘᴘᴇʀꜱ</bold> <#B8B8B8>(by profit)"
-  top-line: "<#FF8A1F>#<rank> <#FFAA00><player> <dark_gray>- <profit> <dark_gray>(<#7CFC4B><wins>W <#FF5555><losses>L<dark_gray>)"
-  top-empty: "<#B8B8B8>Nobody has played yet."
+  prefix: '<primary><bold><sc:"bounty"></bold> <muted>» <text>'
+
+  # --- small words
+  server-name: 'Server'
+  anonymous-name: 'Anonymous'
+  none: '<muted>none'
+  online: '<success>ᴏɴʟɪɴᴇ'
+  offline: '<error>ᴏꜰꜰʟɪɴᴇ'
+  head-name: '<primary><bold>{player}<reset><muted> » <secondary>ʙᴏᴜɴᴛʏ ʜᴇᴀᴅ'
+
+  # --- errors
+  no-permission: '<error>You do not have permission to do that.'
+  players-only: '<error>Only players can use that.'
+  usage: '<error>Usage: <cmd>/bounty \<player> \<amount></cmd> <muted>or <cmd>/bounty list'
+  player-not-found: '<error>Player <secondary>{player}</secondary> was not found. They must have joined the server before.'
+  invalid-amount: '<error>Invalid amount. Examples: <secondary>5000</secondary>, <secondary>250k</secondary>, <secondary>1.5m</secondary>'
+  too-low: '<error>The minimum bounty is <money>{min}</money>.'
+  too-high: '<error>The maximum bounty is <money>{max}</money>.'
+  not-enough-money: '<error>You do not have enough money. You need <money>{amount}</money>.'
+  cannot-self: '<error>You cannot put a bounty on yourself.'
+  immune: '<error><secondary>{player}</secondary> cannot have a bounty placed on them.'
+  cooldown: '<error>Slow down! Wait <secondary>{seconds}s</secondary> before placing another bounty.'
+  economy-missing: '<error>The economy is unavailable right now. Tell an admin.'
+  payment-failed: '<error>Payment failed: {error}'
+  anonymous-disabled: '<error>Anonymous bounties are disabled.'
+  same-ip: '<error>You cannot claim a bounty from a player on your own connection.'
+
+  # --- placing
+  placed: 'You placed <money>{amount}</money> on <primary>{player}</primary>. Their bounty is now <money>{total}</money><muted>.'
+  anonymous-fee: '<muted>Anonymous fee paid: <money>{fee}</money>'
+  placed-target: '<error><bold><sc:"warning"></bold> <secondary>{placer}</secondary> <text>placed <money>{amount}</money> on your head! Your bounty is now <money>{total}</money><text>.'
+  broadcast-placed: '<secondary>{placer}</secondary> <text>put <money>{amount}</money> <text>on <primary>{player}</primary><text>! Total bounty: <money>{total}</money>'
+  broadcast-server: '<primary>ᴛʜᴇ ꜱᴇʀᴠᴇʀ</primary> <text>put <money>{amount}</money> <text>on <primary>{player}</primary><text>! Total bounty: <money>{total}</money>'
+  server-placed: '<text>Added <money>{amount}</money> <text>(free) to <primary>{player}</primary><text>. Total: <money>{total}</money>'
+
+  # --- claiming
+  broadcast-claimed: '<primary><bold><sc:"bounty claimed"></bold> <secondary>{killer}</secondary> <text>killed <error>{player}</error> <text>and collected <money>{amount}</money><text>!'
+  claimed-victim: '<text>You were killed by <secondary>{killer}</secondary><text>, who collected your <money>{amount}</money> <text>bounty.'
+  claimed-title: '<primary><bold><sc:"bounty claimed">'
+  claimed-subtitle: '<money>+{amount}'
+
+  # --- info
+  no-bounty: '<primary>{player}</primary> <text>has no bounty.'
+  check: '<primary>{player}</primary> <text>has a bounty of <money>{total}</money> <text>from <secondary>{placedby}</secondary> <muted>(since {since})'
+  join-notify: '<error><bold><sc:"wanted"></bold> <text>You have a <money>{total}</money> <text>bounty on your head. Watch your back!'
+  removed: '<text>Removed the bounty on <primary>{player}</primary> <text>and refunded <secondary>{placedby}</secondary><text>.'
+  reloaded: '<success>Config reloaded.'
+  click-add: '<secondary>Click here</secondary> <text>to add to the bounty on <primary>{player}</primary> <text>and type an amount.'
+
+  # --- /bounty top, stats, breakdown
+  top-header: '<primary>━━━━━━━━━━ <secondary><bold><sc:"top bounty hunters"></bold> <primary>━━━━━━━━━━'
+  top-line: '<muted>#{rank} <primary>{player} <muted>- <money>{earned} <muted>({claims} claims)'
+  top-empty: '<muted>No bounties have been claimed yet.'
+  top-footer: '<primary>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+  stats-lines:
+    - '<primary>━━━━━━━━━━ <secondary><bold><sc:"hunter stats"></bold> <primary>━━━━━━━━━━'
+    - '<muted>ᴘʟᴀʏᴇʀ: <primary>{player}'
+    - '<muted>ᴄʟᴀɪᴍꜱ: <secondary>{claims}'
+    - '<muted>ᴇᴀʀɴᴇᴅ: <money>{earned}'
+    - '<muted>ᴘᴜᴛ ᴏɴ ʜᴇᴀᴅꜱ: <money>{placed}'
+    - '<muted>ᴏɴ ᴛʜᴇɪʀ ʜᴇᴀᴅ: <money>{bounty}'
+    - '<primary>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+  breakdown-header: '<primary>━━━━━ <secondary><bold>{player}</bold> <muted>- <money>{total} <primary>━━━━━'
+  breakdown-line: '<muted>• <secondary>{placer} <muted>» <money>{amount}'
+  breakdown-more: '<muted>...and {count} more'
+
+  # --- GUI
+  gui-title: '<primary><bold><sc:"bounties"></bold> <muted>({page}/{pages})'
+  gui-name: '<primary><bold>{player}'
+  gui-lore:
+    - '<muted>ʙᴏᴜɴᴛʏ: <money>{total}'
+    - '<muted>ᴘʟᴀᴄᴇᴅ ʙʏ: <secondary>{placedby}'
+    - '<muted>ᴛᴏᴘ: <secondary>{top} <money>{topamount}'
+    - '<muted>ꜱᴛᴀᴛᴜꜱ: {online}'
+    - '<muted>ꜱɪɴᴄᴇ: <text>{since}'
+    - ''
+    - '<cmd>ʟᴇꜰᴛ-ᴄʟɪᴄᴋ <muted>ᴛᴏ ᴀᴅᴅ ᴛᴏ ɪᴛ'
+    - '<cmd>ʀɪɢʜᴛ-ᴄʟɪᴄᴋ <muted>ꜰᴏʀ ʙʀᴇᴀᴋᴅᴏᴡɴ'
+  gui-empty-name: '<error><bold><sc:"no active bounties">'
+  gui-empty-lore:
+    - '<muted>Be the first! <cmd>/bounty \<player> \<amount>'
+  gui-prev: '<secondary><sc:"previous page">'
+  gui-next: '<secondary><sc:"next page">'
+  gui-close: '<error><sc:"close">'
+  gui-pool-name: '<primary><bold><sc:"bounty pool">'
+  gui-pool-lore:
+    - '<muted>ᴀᴄᴛɪᴠᴇ: <secondary>{active}'
+    - '<muted>ᴛᴏᴛᴀʟ: <money>{pool}'
+  gui-info-name: '<primary><bold><sc:"how it works">'
+  gui-info-lore:
+    - '<muted>Use <cmd>/bounty \<player> \<amount>'
+    - '<muted>to put a price on any head.'
+    - ''
+    - '<muted>Many players can add to one bounty.'
+    - '<secondary>The killer takes it all!'
+  gui-sort-name: '<primary><bold><sc:"sort">'
+  gui-sort-hint:
+    - '<cmd>ᴄʟɪᴄᴋ <muted>ᴛᴏ ᴄʜᴀɴɢᴇ'
+  sort-highest: '<sc:"highest bounty">'
+  sort-newest: '<sc:"newest">'
+  sort-online: '<sc:"online first">'
+  gui-stats-name: '<primary><bold><sc:"your stats">'
+  gui-stats-lore:
+    - '<muted>ᴄʟᴀɪᴍꜱ: <secondary>{claims}'
+    - '<muted>ᴇᴀʀɴᴇᴅ: <money>{earned}'
+    - '<muted>ᴘᴜᴛ ᴏɴ ʜᴇᴀᴅꜱ: <money>{placed}'
+    - '<muted>ʏᴏᴜʀ ʙᴏᴜɴᴛʏ: <money>{bounty}'
+  gui-top-name: '<primary><bold><sc:"top hunters">'
+  gui-top-line: '<muted>#{rank} <secondary>{player} <money>{earned}'
+  gui-top-empty: '<muted>No claims yet.'
+  gui-top-hint:
+    - '<cmd>ᴄʟɪᴄᴋ <muted>ꜰᴏʀ ꜰᴜʟʟ ʟɪꜱᴛ'
+
+  # --- help
   help:
-    - "<#FFAA00><bold>ᴋᴡᴇᴋ ᴄᴏɪɴꜰʟɪᴘ"
-    - "<#FF8A1F>/cf <#B8B8B8>- open the coinflip menu"
-    - "<#FF8A1F>/cf create <amount> [heads|tails] <#B8B8B8>- start a coinflip"
-    - "<#FF8A1F>/cf cancel <#B8B8B8>- cancel your coinflips (refund)"
-    - "<#FF8A1F>/cf stats [player] <#B8B8B8>- view stats"
-    - "<#FF8A1F>/cf top <#B8B8B8>- profit leaderboard"
-    - "<#FF8A1F>/cf toggle <#B8B8B8>- toggle coinflip broadcasts"
+    - '<primary>━━━━━━━━━━ <secondary><bold><sc:"kweknation bounties"></bold> <primary>━━━━━━━━━━'
+    - '<cmd>/bounty \<player> \<amount> <muted>- put a bounty on a player'
+    - '<cmd>/bounty \<player> \<amount> anon <muted>- do it anonymously (fee)'
+    - '<cmd>/bounty list <muted>- open the bounty board'
+    - '<cmd>/bounty check \<player> <muted>- see a player''s bounty'
+    - '<cmd>/bounty top <muted>- best bounty hunters'
+    - '<cmd>/bounty stats [player] <muted>- hunter stats'
+    - '<primary>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+  help-admin:
+    - '<cmd>/bounty server \<player> \<amount> <muted>- add a free bounty (admin)'
+    - '<cmd>/bounty remove \<player> <muted>- remove a bounty and refund (admin)'
+    - '<cmd>/bounty reload <muted>- reload config (admin)'
