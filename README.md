@@ -1,7 +1,5 @@
 # KwekCoinflip
 
-Themed coinflip betting for **KwekNation** (`play.kweknation.xyz`) - orange/gold/green, small caps, ₱ money.
-
 * Paper **1.21.x → 26.x** (compiled against 1.21.11 API, Java 21)
 * Economy through **Vault** → works with **CMI**, **EssentialsX** or any Vault economy
 * Money is escrowed on create, result is paid the instant someone joins (crash/disconnect safe)
