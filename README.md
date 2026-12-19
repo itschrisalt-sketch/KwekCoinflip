@@ -1,7 +1,5 @@
 # KwekCoinflip
 
-Themed coinflip betting for **KwekNation** (`play.kweknation.xyz`) - orange/gold/green, small caps, ₱ money.
-
 * Paper **1.21.x → 26.x** (compiled against 1.21.11 API, Java 21)
 * Economy through **Vault** → works with **CMI**, **EssentialsX** or any Vault economy
 * Money is escrowed on create, result is paid the instant someone joins (crash/disconnect safe)
@@ -19,16 +17,6 @@ Themed coinflip betting for **KwekNation** (`play.kweknation.xyz`) - orange/gold
 | `/cf reload` | Reload config (`kwekcf.admin`) |
 
 Permissions: `kwekcf.use` (default true), `kwekcf.admin` (op), `kwekcf.bypass.limit` (op).
-
-## Put it on GitHub and get the .jar (no coding tools needed)
-1. Create a free account at https://github.com and click **New repository** (name it `KwekCoinflip`, Public or Private).
-2. On the new repo page click **uploading an existing file**, drag in **everything inside** the `KwekCoinflip` folder
-   (`pom.xml`, `README.md`, `.gitignore`, the `src` folder and the `.github` folder), then **Commit changes**.
-   Tip: if the hidden `.github` folder won't drag in, use **Add file → Create new file**, type
-   `.github/workflows/build.yml` as the name and paste the contents of that file.
-3. Open the **Actions** tab. The *Build KwekCoinflip* workflow starts automatically (1-2 minutes). Wait for the green check.
-4. Click the finished run → scroll to **Artifacts** → download **KwekCoinflip** → unzip → you get `KwekCoinflip-1.0.0.jar`.
-5. Drop the jar in your server's `plugins/` folder (needs **Vault** + your economy plugin), restart, edit `plugins/KwekCoinflip/config.yml`.
 
 Optional release: on GitHub go to **Releases → Draft a new release**, create tag `v1.0.0` and publish - the jar gets attached automatically.
 
