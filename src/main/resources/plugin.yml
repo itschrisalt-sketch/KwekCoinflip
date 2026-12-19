@@ -1,0 +1,26 @@
+name: KwekCoinflip
+version: '${project.version}'
+main: xyz.kweknation.coinflip.KwekCoinflip
+api-version: '1.21'
+description: Themed coinflip betting for KwekNation (Vault / CMI / Essentials compatible)
+authors: [KwekNation]
+depend: [Vault]
+softdepend: [CMI, Essentials, EssentialsX, PlaceholderAPI]
+
+commands:
+  coinflip:
+    description: Open the coinflip menu or create a coinflip
+    aliases: [cf, kwekcf]
+    usage: /<command> [create <amount> [heads|tails]]
+    permission: kwekcf.use
+
+permissions:
+  kwekcf.use:
+    description: Use coinflip
+    default: true
+  kwekcf.bypass.limit:
+    description: Ignore the active-game limit
+    default: op
+  kwekcf.admin:
+    description: Reload config and admin tools
+    default: op

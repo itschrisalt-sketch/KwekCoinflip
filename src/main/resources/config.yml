@@ -1,0 +1,70 @@
+# ───────────────────────────────────────────────
+#  KwekCoinflip  •  play.kweknation.xyz
+#  Colors use MiniMessage:  https://docs.advntr.dev/minimessage/format.html
+# ───────────────────────────────────────────────
+prefix: "<gradient:#FFAA00:#FF6A00><bold>ᴋᴡᴇᴋɴᴀᴛɪᴏɴ</bold></gradient> <dark_gray>»</dark_gray>"
+currency-symbol: "₱"
+small-caps-gui: true
+
+bets:
+  min: 100
+  max: 1000000000
+  tax-percent: 5.0      # taken from the total pot; the winner receives the rest
+
+limits:
+  max-active-games: 3   # per player (kwekcf.bypass.limit ignores this)
+  game-expire-minutes: 30
+  prompt-seconds: 30    # time to type a wager in chat after picking a side
+
+announce:
+  new-game-min: 10000   # broadcast new games at/above this wager (-1 = never)
+  big-win-min-pot: 100000   # broadcast wins at/above this total pot (-1 = never)
+
+animation:
+  steps: 18             # how many times the coin flips on screen
+  close-after-ticks: 60 # how long the result stays open (20 ticks = 1 second)
+
+coin:
+  heads-material: GOLD_INGOT
+  tails-material: COPPER_INGOT
+
+messages:
+  no-permission: "<red>You don't have permission to do that."
+  players-only: "<red>Only players can use this."
+  no-economy: "<red>No economy found. Staff: make sure Vault and CMI/Essentials economy are enabled."
+  invalid-amount: "<#B8B8B8>That isn't a valid amount. Try <#FFAA00>1000<#B8B8B8>, <#FFAA00>5k<#B8B8B8> or <#FFAA00>2.5m<#B8B8B8>."
+  invalid-side: "<#B8B8B8>Pick a side: <#FFD43B>heads<#B8B8B8> or <#FF8A1F>tails<#B8B8B8>."
+  min-bet: "<#B8B8B8>The minimum wager is <amount><#B8B8B8>."
+  max-bet: "<#B8B8B8>The maximum wager is <amount><#B8B8B8>."
+  not-enough: "<#B8B8B8>You need <amount> <#B8B8B8>to do that."
+  max-games: "<#B8B8B8>You can only have <#FFAA00><max> <#B8B8B8>active coinflips at a time."
+  created: "<#B8B8B8>Coinflip created: <side> <#B8B8B8>for <amount><#B8B8B8>. Waiting for an opponent..."
+  announce-new: "<#FFAA00><player> <#B8B8B8>started a <amount> <#B8B8B8>coinflip! <click:run_command:/cf><hover:show_text:'<#7CFC4B>Click to browse coinflips'><#FF8A1F>[ᴄʟɪᴄᴋ ᴛᴏ ᴊᴏɪɴ]</hover></click>"
+  cancelled: "<#B8B8B8>Coinflip cancelled. Refunded <amount><#B8B8B8>."
+  cancelled-none: "<#B8B8B8>You have no active coinflips."
+  expired: "<#B8B8B8>Your coinflip expired. Refunded <amount><#B8B8B8>."
+  game-gone: "<#B8B8B8>That coinflip is no longer available."
+  own-game: "<#B8B8B8>You can't join your own coinflip."
+  economy-failed: "<red>The transaction failed. Your money was returned."
+  prompt: "<#B8B8B8>You picked <side><#B8B8B8>. Type your wager in chat (e.g. <#FFAA00>5k<#B8B8B8>) or type <#FF5555>cancel<#B8B8B8>."
+  prompt-cancelled: "<#B8B8B8>Coinflip creation cancelled."
+  result-win: "<#7CFC4B>You won <amount> <#B8B8B8>against <#FFAA00><player><#B8B8B8>! The coin landed on <side><#B8B8B8>. <dark_gray>(<tax>% tax)"
+  result-lose: "<#FF5555>You lost <amount> <#B8B8B8>to <#FFAA00><player><#B8B8B8>. The coin landed on <side><#B8B8B8>."
+  broadcast-win: "<#FFAA00><winner> <#B8B8B8>won <amount> <#B8B8B8>in a coinflip against <#FFAA00><loser><#B8B8B8>! <dark_gray>(<side>)"
+  toggle-on: "<#B8B8B8>Coinflip broadcasts: <#7CFC4B>ON"
+  toggle-off: "<#B8B8B8>Coinflip broadcasts: <#FF5555>OFF"
+  reloaded: "<#7CFC4B>KwekCoinflip config reloaded."
+  stats-none: "<#B8B8B8><player> hasn't played any coinflips yet."
+  stats-header: "<#FFAA00><bold>ᴄᴏɪɴꜰʟɪᴘ ꜱᴛᴀᴛꜱ</bold> <#B8B8B8>— <#FFAA00><player>"
+  stats-line: "<#B8B8B8>Wins: <#7CFC4B><wins> <dark_gray>| <#B8B8B8>Losses: <#FF5555><losses> <dark_gray>| <#B8B8B8>Win rate: <#FFAA00><rate>% <dark_gray>| <#B8B8B8>Profit: <profit>"
+  top-header: "<#FFAA00><bold>ᴛᴏᴘ ᴄᴏɪɴꜰʟɪᴘᴘᴇʀꜱ</bold> <#B8B8B8>(by profit)"
+  top-line: "<#FF8A1F>#<rank> <#FFAA00><player> <dark_gray>- <profit> <dark_gray>(<#7CFC4B><wins>W <#FF5555><losses>L<dark_gray>)"
+  top-empty: "<#B8B8B8>Nobody has played yet."
+  help:
+    - "<#FFAA00><bold>ᴋᴡᴇᴋ ᴄᴏɪɴꜰʟɪᴘ"
+    - "<#FF8A1F>/cf <#B8B8B8>- open the coinflip menu"
+    - "<#FF8A1F>/cf create <amount> [heads|tails] <#B8B8B8>- start a coinflip"
+    - "<#FF8A1F>/cf cancel <#B8B8B8>- cancel your coinflips (refund)"
+    - "<#FF8A1F>/cf stats [player] <#B8B8B8>- view stats"
+    - "<#FF8A1F>/cf top <#B8B8B8>- profit leaderboard"
+    - "<#FF8A1F>/cf toggle <#B8B8B8>- toggle coinflip broadcasts"
